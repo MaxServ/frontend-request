@@ -16,6 +16,8 @@ class FrontendRequest {
                     'Content-Type': 'application/json; charset=utf-8'
                 }
             })
+            // Shared while in flight only, so a later request gets the current page
+            .finally(() => delete this._requests[requestKey]);
         this._requests[requestKey] = request;
         return request;
     }

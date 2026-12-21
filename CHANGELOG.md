@@ -5,6 +5,12 @@ This changelog is according to [Keep a Changelog](http://keepachangelog.com).
 All notable changes to this project will be documented in this file.
 We will follow [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Repeated requests for the same page no longer return the first, cached response
+
 ## [2.0.1] - 2026-04-30
 
 ### Fixed
