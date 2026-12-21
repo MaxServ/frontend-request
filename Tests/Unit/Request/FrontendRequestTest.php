@@ -96,11 +96,7 @@ final class FrontendRequestTest extends UnitTestCase
         $event = new ModifyRequestEvent($request, $context);
         $this->eventDispatcher->method('dispatch')->willReturn($event);
 
-        $requestException = new RequestException(
-            'Connection refused',
-            $request,
-            null,
-        );
+        $requestException = new RequestException('Connection refused', $request);
 
         $this->client->method('sendRequest')->willThrowException($requestException);
 

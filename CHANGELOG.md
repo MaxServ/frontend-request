@@ -5,6 +5,12 @@ This changelog is according to [Keep a Changelog](http://keepachangelog.com).
 All notable changes to this project will be documented in this file.
 We will follow [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Failing CI for TYPO3 12 installs and newer Guzzle
+
 ## [2.0.2] - 2026-12-21
 
 ### Fixed

@@ -497,6 +497,8 @@ case ${TEST_SUITE} in
         stashComposerFiles
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name composer-install-highest-${SUFFIX} -e COMPOSER_CACHE_DIR=.cache/composer -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${IMAGE_PHP} /bin/bash -c "
             if [ ${TYPO3_VERSION} -eq 12 ]; then
+              # All 12.4 releases are flagged by advisories; composer.json is restored afterwards
+              composer config --no-interaction policy.advisories.block false || exit 1
               composer require --no-ansi --no-interaction --no-progress --no-install \
                 typo3/cms-core:^12.4 || exit 1
             fi
@@ -519,6 +521,8 @@ case ${TEST_SUITE} in
         stashComposerFiles
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name composer-install-lowest-${SUFFIX} -e COMPOSER_CACHE_DIR=.cache/composer -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${IMAGE_PHP} /bin/bash -c "
             if [ ${TYPO3_VERSION} -eq 12 ]; then
+              # All 12.4 releases are flagged by advisories; composer.json is restored afterwards
+              composer config --no-interaction policy.advisories.block false || exit 1
               composer require --no-ansi --no-interaction --no-progress --no-install \
                 typo3/cms-core:^12.4 || exit 1
             fi
